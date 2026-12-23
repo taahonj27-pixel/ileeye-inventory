@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ileeye Building Materials — Inventory &amp; Price Management</title>
+  <meta name="description" content="A simple inventory and price management system for Ileeye Building Materials, Hargeisa." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IB</div>
+        <div>
+          <h1>Ileeye Building Materials</h1>
+          <p>Inventory &amp; Price Management · Hargeisa</p>
+        </div>
+      </div>
+      <button id="resetDemoBtn" class="btn btn-ghost" type="button">Reset sample data</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary stats -->
+    <section class="stats" aria-label="Summary statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total Products</span>
+        <strong id="statProducts" class="stat-value">0</strong>
+        <span class="stat-note">items in catalogue</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Stock Value (at cost)</span>
+        <strong id="statStockValue" class="stat-value">$0.00</strong>
+        <span class="stat-note">buy price × quantity</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Potential Profit</span>
+        <strong id="statProfit" class="stat-value">$0.00</strong>
+        <span class="stat-note">if all stock is sold</span>
+      </article>
+      <article class="stat-card stat-card--alert">
+        <span class="stat-label">Low Stock</span>
+        <strong id="statLowStock" class="stat-value">0</strong>
+        <span class="stat-note">10 units or fewer</span>
+      </article>
+    </section>
+
+    <div class="layout">
+      <!-- Add / edit product -->
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add Product</h2>
+        <p class="panel-subtitle">Prices are in USD. Data is saved in your browser.</p>
+
+        <form id="productForm" novalidate>
+          <input type="hidden" id="productId" />
+
+          <label for="name">Product name *</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Portland Cement 50kg" required maxlength="80" />
+
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option>Cement &amp; Concrete</option>
+            <option>Steel &amp; Metal</option>
+            <option>Paint &amp; Finishing</option>
+            <option>Timber &amp; Wood</option>
+            <option>Blocks &amp; Bricks</option>
+            <option>Plumbing</option>
+            <option>Electrical</option>
+            <option>Tools &amp; Hardware</option>
+            <option>Roofing</option>
+            <option>Other</option>
+          </select>
+
+          <div class="form-row">
+            <div>
+              <label for="buyPrice">Buy price (USD) *</label>
+              <input id="buyPrice" name="buyPrice" type="number" min="0" step="0.01" placeholder="0.00" required />
+            </div>
+            <div>
+              <label for="sellPrice">Sell price (USD) *</label>
+              <input id="sellPrice" name="sellPrice" type="number" min="0" step="0.01" placeholder="0.00" required />
+            </div>
+          </div>
+
+          <label for="stock">Stock quantity *</label>
+          <input id="stock" name="stock" type="number" min="0" step="1" placeholder="0" required />
+
+          <p id="marginPreview" class="margin-preview" aria-live="polite"></p>
+          <p id="formError" class="form-error" role="alert"></p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn">Add Product</button>
+            <button class="btn btn-secondary" type="button" id="cancelEditBtn" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Product list -->
+      <section class="panel panel--wide" aria-labelledby="listTitle">
+        <div class="list-head">
+          <div>
+            <h2 id="listTitle">Products</h2>
+            <p class="panel-subtitle" id="resultCount"></p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" />
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th class="num">Buy</th>
+                <th class="num">Sell</th>
+                <th class="num">Margin</th>
+                <th class="num">Stock</th>
+                <th class="num">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+          <p id="emptyState" class="empty-state" hidden>
+            No products match your search. Add a product or clear the filter.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ileeye Building Materials · Hargeisa · Built by Abdifatax Omer Aden</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
